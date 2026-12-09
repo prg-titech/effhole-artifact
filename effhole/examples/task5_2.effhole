@@ -1,0 +1,22 @@
+/*
+  +------------------------+
+  |  Task5_2: State        |
+  +------------------------+
+*/
+
+// Try to implement the operation get and put.
+// `get()` returns the current state and `put(s)` updates the current state to the given argument s:
+
+{
+  with handler {
+    x => \ s . (x, s) ;
+    get(x, k) => \s . k(?)(?) ;
+    put(v, k) => \s . k(?)(?)
+  } handle { 
+      val x = #put(42);
+      #get(())
+  }
+  (1)
+
+// -->* (42, 42)
+}

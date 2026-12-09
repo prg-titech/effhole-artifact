@@ -1,0 +1,31 @@
+/*
+  +------------------------+
+  |  Task5_1: State        |
+  +------------------------+
+*/
+
+// We can also implement mutable state using effect handlers.
+// Here is an example that counts how many times a function is called:
+
+{
+  val compute = \x. {
+    #incr(());
+    x * 2
+  };
+
+  // We can implement this using effect handlers
+  // This definition can be difficult to understand. 
+  // Holes can help clarify what is happening. 
+  val handleState = handler {
+    x => \s. (x, s);
+    incr(v, k) => \s. k(())(s + 1)
+  };
+
+  with handleState handle {
+    compute(1) + compute(2)
+  }
+
+  // Please try to insert holes in the above code where you think it is helpful,
+  // and try to understand how handleState is used, how the state is updated 
+  // and how the final result is produced.
+}

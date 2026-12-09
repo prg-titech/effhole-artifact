@@ -1,0 +1,43 @@
+/*
+  +------------------------+
+  |  Task2: Logging        |
+  +------------------------+
+*/
+
+{
+  // The first effect we introduce is `log`. 
+  // Similar to how we handle exceptions in conventional programming languages, 
+  // we can use effect handlers to handle `log`:
+  val handleLog = handler {
+    x => (x, "");
+    log(s, k) => k(()) match {
+                   (x, acc) => (x, s ^ acc)
+                 }
+  };
+
+  // This handler extends the resulting value with an empty string.
+  // When a `log` call is encountered, we resume the continuation,
+  // obtain the accumulated string `acc`, and append the parameter `s` 
+  // to it to produce the final result.
+
+  // We can observe the behavior of this handler more clearly by 
+  // applying it to a concrete computation with holes:
+  with handleLog handle {
+    #log(?);
+    #log(?);
+    ()
+  }
+}
+
+/*
+    The resulting string is `?1 ^ (?2 ^ "")`, 
+    which represents the concatenation of `?1` and `?2`.
+    Please write down the result of the following program:
+
+    with handleLog handle {
+      #log("hello, ");
+      #log("world");
+      ()
+    }
+
+*/

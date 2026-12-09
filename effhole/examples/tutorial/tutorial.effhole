@@ -1,0 +1,77 @@
+/* This is a tutorial for effhole
+ * effhole is a functional programming language with a Scala-like syntax 
+ */
+
+// a program is an expression:
+// use `{}` to group multiple expressions and definitions together
+// the value of a block is the value of the last expression in it:
+{
+  // we can define variables using `val`:
+  val x = 1 + 2;                    // defines a variable x with the value 3
+  val y = "hello" ^ ", world";      // concatenates two strings to get "hello, world"
+
+
+  // effhole provides tuples and variants:
+  val t = (1, "hello");             // a tuple of an integer and a string
+  val v = inl 1;                    // a variant value of the left injection
+
+
+  // we can use pattern matching to deconstruct tuples and variants:
+  val fst = t match {
+    (x, y) => x                     // pattern match a tuple
+  };
+  val isLeft = v match {
+    inl x => True;                  // pattern match a left injection
+    inr y => False                  // pattern match a right injection
+  };
+
+
+  // effhole also provides built-in lists:
+  val lst = 1 :: 2 :: [];      // a list of integers
+  // we can use pattern matching to deconstruct lists:
+  val head = lst match {
+    x :: xs => x;                   // pattern match a non-empty list
+    [] => 0                         // pattern match an empty list
+  };
+
+
+  // functions are first-class citizens in effhole:
+  val add = \x y. x + y;          // a function that adds two numbers
+  // we can partially apply functions:
+  val inc = add(1);                 // a function that increments a number by 1
+
+
+  // to define a recursive function, we can use `def`:
+  def map(f)(lst) = lst match {
+    [] => [];
+    x :: xs => f(x) :: map(f)(xs)   // recursively map f over the tail of the list
+  };
+
+  // the function defined by `def` can also be partially applied:
+  val incList = map(inc);           // a function that increments each element of a list
+  val resultList = incList(lst);    // applies inc to each element of lst, resulting in [2, 3, 4]
+
+
+  // effect handlers can be defined using `handler`:
+  // a handler has a value case and one or more operation cases,
+  // the operation cases capture the continuation of the operation and can manipulate it as needed.
+  val printHandler = handler {
+    x => (x, "");
+    print(msg, k) => { k (()) match { (v, acc) => (v, msg ^ acc) } } 
+  };
+
+  // we can use the handler to handle effects in an expression
+  // to invoke an effect, we can use `#` followed by the operation name and its arguments
+  val result = with printHandler handle {
+    #print("Hello");                // invoke the print operation with "Hello"
+    #print(", world");              // invoke the print operation with ", world"
+    42                              // the final result of the handled expression is 42
+  };                                // result will be (42, "Hello, world")
+
+
+  // holes are placeholders to represent incomplete programs:
+  map(\x. 2 * ?)(lst)
+
+  // the `?` represents a hole that can be filled with any expression
+  // Try to fill the hole with different expressions to see what happens!
+}

@@ -1,6 +1,7 @@
 {
-  "effhole.runMode": "eval",
-  // "effhole.runMode": "norm",
+  "effhole.userName": "guest",
+  "effhole.serverUrl": "http://127.0.0.1:8081",
   "effhole.step": false,
-  "effhole.fuel": 2000
+  "effhole.fuel": 2000,
+  "editor.colorDecorators": false
 }

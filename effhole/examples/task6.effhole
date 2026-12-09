@@ -1,0 +1,35 @@
+/*
+  +------------------------+
+  | Task6: Nondeterminism  |
+  +------------------------+
+*/
+
+{
+  // Nondeterminism can also be expressed by effect handlers:
+
+  // The result of `choose()` is non-deterministic, and it decides the result of this computation.
+  // We can specify the behavior of `choose()` by defining a handler:
+
+  // Task1: define a handler that collects the max result of the non-deterministic computation:
+  val max = \x y. if x > y then x else y;
+
+  val chooseMax = handler {
+    x => ?;
+    choose(x, k) => ?
+  };
+
+  //Task2: define a handler that collects all the possible results of the non-deterministic computation, into a list:
+  // concatenate lists
+  def concat(xs)(ys) = xs match {
+    [] => ys;
+    x :: xs => x :: concat(xs)(ys)
+  };
+
+  val collectAll = handler {
+    x => x :: [];
+    choose(x, k) => ?
+  };
+
+  with collectAll handle
+    if #choose(()) then 1 else 2
+}

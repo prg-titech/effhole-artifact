@@ -1,0 +1,22 @@
+/*
+  +------------------------+
+  |  Task3: Accumulator    |
+  +------------------------+
+*/
+
+// Using the knowledge of `log`, can you implement a handler 
+// that collects the sum of all arguments passed to `add`?
+
+{
+  val handlerAccum = handler {
+    x => (x, ?);
+    add(v, k) => ?
+  };
+
+  with handlerAccum handle { 
+    #add(1);
+    #add(2);
+    True 
+  } 
+  // the result should be `(True, 3)`
+}

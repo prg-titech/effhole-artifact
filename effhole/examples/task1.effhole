@@ -1,0 +1,31 @@
+/*
+  +------------------------+
+  |  Task1: Average score  |
+  +------------------------+
+
+  This is a program that computes the weighted average score of a list of students. 
+  The weight for midterm and final are 30% and 70% respectively.
+
+  Please try to run the program and answer:
+    1. What is the problem with the original code?
+    2. What should be put in place of `?1` ?
+*/
+
+{
+  def map(f)(lst) = lst match { [] => []; x :: xs => f(x) :: map(f)(xs) };
+  
+  val students = 
+       ("Alice", (88, 89))
+    :: ("Bob"  , (92, 85))
+    :: ("Chris", (85, 90))
+    :: [];  // student name and their midterm and final scores
+  
+  val weightedAvg = \s. 
+    s match {
+      (name, scores) => scores match {
+             (mid, fin) => mid * 30 + ?   // compute the weighted average score
+      }
+    };
+  
+  map(weightedAvg)(students)  // compute the weighted average score for each student
+}

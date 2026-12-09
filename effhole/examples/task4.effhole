@@ -1,0 +1,28 @@
+/*
+  +------------------------+
+  |  Task4: Assertion      |
+  +------------------------+
+*/
+
+// We can do something more interesting with continuations.
+// To achieve this, we can start with a handler containing a hole:
+
+{
+  // For example, we can implement the operation `assert(b)`: 
+  //   it does nothing if `b` is true, and skips the remaining computation if `b` is False.
+  // We know that the factorial function does not work if its argument is less than 0. 
+  // We can detect this using `assert`:
+  def fact(x) = {
+    #assert(x >= 0);
+    if x == 0 then 1 else x * fact(x - 1)
+  };
+
+  val handlerAssert = handler {
+    x => x;
+    assert(b, k) => ?
+  };
+
+  with handlerAssert handle {
+    fact(-1)
+  }
+}
