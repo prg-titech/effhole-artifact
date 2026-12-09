@@ -9,7 +9,7 @@ This README consists of three parts: (1) a *Getting Started Guide*, (2) an *Over
 
 ## 1. Getting Started Guide
 
-Because the artifact has many dependencies and building everything from scratch takes a long time, we provide a VirtualBox VM image (`.ova`) with this repository and all dependencies pre-installed and pre-built. To keep the setup within the 30-minute budget of the kick-the-tyres phase, we recommend using the VM. A manual-setup alternative is described in §1.2.
+There are two ways of running the artifact: using a virtual machine (Option A) and manual setup (Option B). To keep the setup within the 30-minute budget of the kick-the-tyres phase, we recommend using the VM.
 
 ### 1.1 Option A: Virtual machine (recommended)
 
@@ -75,7 +75,7 @@ Run everything from the repository root, which contains a `Makefile` with the fo
 make agda
 ```
 
-This runs `agda Main.agda` in [agda-mech/](agda-mech/), which type-checks the whole mechanization. It takes about half a minute on a typical laptop. The expected result is a series of `Checking …` lines ending with `Checking Main`, with **no errors**.
+This runs `agda Main.agda` in [agda-mech/](agda-mech/), which type-checks the whole mechanization. It takes about half a minute on a typical laptop. The expected result is a series of `Checking …` lines, with **no errors**.
 
 #### 2. Build and run the EffHole backend, and try the language in VS Code
 
@@ -97,18 +97,17 @@ If both steps above succeed, the artifact is fully functional and you can procee
 
 ### Claims supported by the artifact
 
-1. **Metatheory of the paper's appendix.** All definitions, lemmas, and theorems of the appendix are mechanized in Agda in [agda-mech/](agda-mech/), including the small-step operational semantics, the substitution and commutativity lemmas, confluence, and the fill-and-resume safety theorem. Everything is checked with `{-# OPTIONS --safe #-}`; the only axiom used is function extensionality from the standard library, passed as an explicit module parameter (no postulates). The claim-to-code correspondence is indexed in [agda-mech/README.md](agda-mech/README.md). This claim is supported by a successful run of `make agda` (§3.1).
+1. **Metatheory of $\lambda^?_{\mathit{eff}}$ .** All definitions, lemmas, and theorems in the paper and appendix are mechanized in Agda in [agda-mech/](agda-mech/), including the small-step operational semantics, the substitution and commutativity lemmas, confluence, and the fill-and-resume safety theorem. Everything is checked with `{-# OPTIONS --safe #-}`, which forbids postulates, termination-checker bypasses, and other unsafe features, ensuring that every definition and proof is fully machine-checked. The only axiom used is function extensionality from the standard library, passed as an explicit module parameter (no postulates). The claim-to-code correspondence is indexed in [agda-mech/README.md](agda-mech/README.md). This claim is supported by a successful run of `make agda` (§3.1).
 
-2. **The language is implementable and usable interactively.** [effhole/](effhole/) provides a working prototype: a Haskell backend implementing parsing, elaboration, evaluation and simplification of the language, and a VS Code extension implementing hole-driven interactive programming on top of it. The example programs in [effhole/examples/](effhole/examples/) include the original tasks of the user study in Section 5 (the `task*.effhole` files) and a guided tutorial demonstrating the features of the language. This claim is supported by running the examples through the backend and extension (§3.2).
+2. **Implementability and usability of Effhole.** [effhole/](effhole/) provides a working prototype: a Haskell backend implementing parsing, elaboration, evaluation and simplification of the language, and a VS Code extension implementing hole-driven interactive programming on top of it. The example programs in [effhole/examples/](effhole/examples/) include the original tasks of the user study in Section 5 (the `task*.effhole` files) and a guided tutorial demonstrating the features of the language. This claim is supported by running the examples through the backend and extension (§3.2).
 
 ### Claims not supported by the artifact
 
-- **Empirical study of Section 5.** The user study presented in Section 5 of the paper is not part of this artifact. (The original tasks from that study are included in [effhole/examples/](effhole/examples/) — the `task*.effhole` files — as example programs.)
-- **Robustness and performance of the prototype.** The EffHole implementation is a research prototype: it makes no performance guarantees and may still contain bugs. The example programs under [effhole/examples/](effhole/examples/) have been tested and are expected to work as described in the paper. The artifact includes no benchmarks.
+- **Empirical study of Section 5.** The user study presented in Section 5 of the paper is not included in this artifact. We omit the full responses of the participants to keep anonymity. (The original tasks from that study are included in [effhole/examples/](effhole/examples/) — the `task*.effhole` files — as example programs.)
 
 ## 3. Step-by-Step Instructions
 
-### 3.1 Claim: the metatheory of the appendix holds
+### 3.1 Claim: the metatheory of $\lambda^?_{\mathit{eff}}$ holds
 
 Run, from the repository root:
 
