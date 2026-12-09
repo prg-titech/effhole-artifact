@@ -18,7 +18,7 @@ Because the artifact has many dependencies and building everything from scratch 
 3. Log in with username `artifact` and password `artifact`.
 4. The repository is at `~/Desktop/effhole-artifact`. Agda 2.8.0, the Agda standard library 2.3, Stack, VS Code, and the EffHole VS Code extension are all pre-installed, and the backend is pre-built.
 
-Inside the VM, run the commands of §1.3 directly from the repository root — no further setup is needed.
+Inside the VM, run the commands of §1.3 directly from the repository root, no further setup is needed.
 
 ### 1.2 Option B: Manual setup
 
@@ -26,7 +26,7 @@ Inside the VM, run the commands of §1.3 directly from the repository root — n
 |---|---|
 | agda-mech | Agda 2.8.0, Agda standard library 2.3 |
 | effhole backend | [Stack](https://docs.haskellstack.org/) |
-| effhole extension | VS Code (the bundled `.vsix`; Node.js/npm are needed only for extension *development*) |
+| effhole extension | VS Code (the bundled `.vsix`) |
 
 #### Stack
 
@@ -83,7 +83,7 @@ This runs `agda Main.agda` in [agda-mech/](agda-mech/), which type-checks the wh
 make backend
 ```
 
-This runs `stack build` (a no-op in the VM, where everything is pre-built) and then `stack run -- http --port 8081`, starting the HTTP service on port 8081. Leave this terminal open while using the editor. If port 8081 is taken, run `make backend PORT=<other-port>` and adjust the `effhole.serverUrl` setting accordingly (see [effhole/README.md](effhole/README.md)).
+This runs `stack build` and then `stack run -- http --port 8081`, starting the HTTP service on port 8081. Leave this terminal open while using the editor. If port 8081 is taken, run `make backend PORT=<other-port>` and adjust the `effhole.serverUrl` setting accordingly (see [effhole/README.md](effhole/README.md)).
 
 Then:
 
