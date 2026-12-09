@@ -88,7 +88,7 @@ This runs `stack build` and then `stack run -- http --port 8081`, starting the H
 Then:
 
 1. Open the folder [effhole/examples/](effhole/examples/) in VS Code.
-2. Open any `.effhole` file and run the **Run effhole** command from the Command Palette (or press F5 in the editor).
+2. Open any `.effhole` file and run the **Run effhole** command by clicking the `Run effhole` button (or press F5 in the editor or use the Command Palette).
 3. A webview opens showing the result, and the hole context.
 
 If both steps above succeed, the artifact is fully functional and you can proceed to the detailed evaluation in §3.
@@ -126,7 +126,7 @@ Run:
 make backend
 ```
 
-and open [effhole/examples/](effhole/examples/) in VS Code with the EffHole extension installed (§1). Then, for any `.effhole` file, invoke **Run effhole**.
+and open [effhole/examples/](effhole/examples/) in VS Code with the EffHole extension installed (§1). Then, for any `.effhole` file, click the `Run effhole` button. The `Eval`/`Simp` buttons beside the `Run effhole` button allow you switching between evaluation and simplification modes. 
 
 - The task files `task1.effhole`–`task6.effhole` in the root of [effhole/examples/](effhole/examples/) are the original tasks of the user study in Section 5 of the paper. [effhole/examples/tutorial/](effhole/examples/tutorial/) is a guide of the language which walks through the most important concepts and syntax and demonstrates the simplification feature.
 - For each file the extension renders a webview with the elaborated program, its evaluation (or normalization) result, the current hole context, and when `effhole.step` is enabled the step-by-step reduction trace. Each example runs in a few seconds at most.
